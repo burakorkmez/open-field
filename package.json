@@ -4,6 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@clerk/expo": "4.18.11",
+    "@sentry/react-native": "~8.28.1",
     "ai": "7.1.15",
     "convex": "1.52.0",
     "expo": "~58.1.4",

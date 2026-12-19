@@ -1,3 +1,4 @@
+import { reportSubmissionFailure } from '../monitoring';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { router, useNavigation } from 'expo-router';
@@ -20,6 +21,7 @@ export default function Compose() {
       if (navigation.isFocused())
         router.push({ pathname: '/result', params: { id } });
     } catch (error) {
+      if (!(error instanceof ConvexError)) reportSubmissionFailure(value.flow);
       Alert.alert(
         'Could not submit',
         error instanceof ConvexError

@@ -37,3 +37,9 @@ Only confirm Generate when ready to use the shared Gateway balance. Start with R
 Convex saves prompts, settings and output files. Reference uploads are JPEG or PNG up to 5 MB and are removed at job completion or timeout. Select them again to retry. Only the creator can query their history. Treat original media links as bearer links since anyone with a link can read the file. Account deletion remains disabled.
 
 Run `node scripts/check-generation.mjs` to exercise the actual SDK with an in-memory network stub and test repeated submissions and provider balance checks without using credentials or credits. Run `node_modules/.bin/tsc --noEmit` for type checks.
+
+## Sentry for Expo
+
+Set `EXPO_PUBLIC_SENTRY_DSN` in ignored `.env.local` and restart Metro. Without a DSN the app skips initialization. The mobile project is `codesistency-gs/open-field`. Development traces are sampled at 100% and release traces at 10%. Console log forwarding and default PII are off. Explicit submission logs contain only the flow. Error-triggered replay uses masked text, images and vectors in native builds. Expo Go supports testing JavaScript events but cannot verify native crashes or replay.
+
+Before shipping, configure the public DSN for the target EAS environment and provide a scoped `SENTRY_AUTH_TOKEN` as a private build secret for source maps, dSYMs and Android debug artifacts. Never prefix that token with EXPO_PUBLIC or commit it. Metro assigns bundle debug IDs and the Expo config plugin configures build uploads. Check a release-build event for symbolication before rollout. Review the iOS privacy manifest together with the app's other data disclosures.

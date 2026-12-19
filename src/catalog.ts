@@ -150,7 +150,3 @@ export type Route =
   | { screen: 'Gallery'; category?: Category }
   | { screen: 'Composer'; draft: Draft }
   | { screen: 'Result'; job: Job };
-// Remaining integration.
-export interface StudioPorts {
-  telemetry: { capture: (error: Error, screen: Route['screen']) => void }; // Sentry
-}

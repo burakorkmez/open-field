@@ -1,8 +1,10 @@
+import { navigationIntegration, wrapRoot } from '../monitoring';
 import { ClerkProvider, useAuth, useClerk } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { ConvexReactClient, useConvexAuth, useQuery } from 'convex/react';
 import { ConvexProviderWithClerk } from 'convex/react-clerk';
-import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { Stack, useNavigationContainerRef } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { api } from '../../convex/_generated/api';
@@ -83,7 +85,13 @@ function Routes() {
   );
 }
 
-export default function Root() {
+function Root() {
+  const navigationRef = useNavigationContainerRef();
+  useEffect(() => {
+    if (navigationRef.current && process.env.EXPO_PUBLIC_SENTRY_DSN) {
+      navigationIntegration.registerNavigationContainer(navigationRef);
+    }
+  }, [navigationRef]);
   if (!key || !client)
     return (
       <Frame>
@@ -102,3 +110,5 @@ export default function Root() {
     </ClerkProvider>
   );
 }
+
+export default wrapRoot(Root);

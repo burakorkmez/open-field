@@ -39,7 +39,7 @@ const panels = {
   'Privacy Policy': [
     [
       'Demo preview',
-      'Clerk handles sign-in. Convex stores your preferences, prompts and results. Generation sends your prompt and selected image to Vercel AI Gateway and its provider. Anyone with a result link can access that file.',
+      'Clerk handles sign-in. Convex stores your preferences, prompts and results. Generation sends your prompt and selected image to Vercel AI Gateway and its provider. Anyone with a result link can access that file. Sentry receives crash diagnostics and performance traces. Native builds can include masked session replays for errors.',
     ],
     [
       'Publication status',
