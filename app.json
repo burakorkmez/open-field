@@ -1,12 +1,14 @@
 {
   "expo": {
-    "name": "open-field",
-    "slug": "open-field",
+    "name": "Open Field",
+    "slug": "mobile-ai-image-and-video-studio",
+    "scheme": "openfield",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
+      "bundleIdentifier": "com.burakorkmez.openfield",
       "supportsTablet": true
     },
     "android": {
@@ -16,10 +18,34 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.burakorkmez.openfield"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6c6894de-c397-46d4-9c2e-de0fb66898e3"
+      }
+    },
+    "owner": "burakorkmez",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "@clerk/expo",
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose reference images for your Open Field creations.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-video",
+      "expo-asset"
+    ]
   }
 }
