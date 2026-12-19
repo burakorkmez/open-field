@@ -1,3 +1,5 @@
+import * as Sentry from '@sentry/react-native';
+import { reportSubmissionFailure } from './monitoring';
 import {
   createContext,
   useContext,
@@ -109,12 +111,7 @@ function useStudioState() {
         });
     }
   }
-  async function submit(d: Draft) {
-    if (!ready) throw new Error('Account unavailable');
-    const { uri, reference, model, preset, ...fields } = d;
-    const input = { ...fields, model: model?.name, preset: preset?.title };
-    if (d.flow === 'Swap')
-      return createDemo({ input: { ...input, reference } });
+  async function prepareReference({ uri, reference }: Draft) {
     const path =
       uri ??
       (reference
@@ -131,9 +128,55 @@ function useStudioState() {
       if (bytes.byteLength > 5242880)
         throw new ConvexError('Choose a JPEG or PNG under 5 MB.');
     }
-    const id = await generate({ input, bytes });
-    select('All');
-    return id;
+    return bytes;
+  }
+
+  function submit(d: Draft) {
+    return Sentry.startSpan(
+      {
+        name: 'Studio submission',
+        op: 'studio.submit',
+        forceTransaction: true,
+        attributes: { 'studio.flow': d.flow },
+      },
+      async (parentSpan) => {
+        try {
+          if (!ready) throw new Error('Account unavailable');
+          const { uri, reference, model, preset, ...fields } = d;
+          const input = {
+            ...fields,
+            model: model?.name,
+            preset: preset?.title,
+          };
+          if (d.flow === 'Swap')
+            return await Sentry.startSpan(
+              { name: 'Save demo', op: 'convex.mutation', parentSpan },
+              () => createDemo({ input: { ...input, reference } }),
+            );
+          const bytes =
+            uri || reference
+              ? await Sentry.startSpan(
+                  {
+                    name: 'Prepare reference',
+                    op: 'studio.reference',
+                    parentSpan,
+                  },
+                  () => prepareReference(d),
+                )
+              : undefined;
+          const id = await Sentry.startSpan(
+            { name: 'Submit generation job', op: 'convex.action', parentSpan },
+            () => generate({ input, bytes }),
+          );
+          select('All');
+          return id;
+        } catch (error) {
+          // Report inside the active trace and preserve the original UI error.
+          if (!(error instanceof ConvexError)) reportSubmissionFailure(d.flow);
+          throw error;
+        }
+      },
+    );
   }
 
   return {

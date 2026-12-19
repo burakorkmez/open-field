@@ -1,9 +1,11 @@
 import * as Sentry from '@sentry/react-native';
 import { isRunningInExpoGo } from 'expo';
+import { Platform } from 'react-native';
 import { expo } from '../app.json';
 
 const dsn = process.env.EXPO_PUBLIC_SENTRY_DSN;
-const nativeBuild = !isRunningInExpoGo();
+const nativeBuild =
+  (Platform.OS === 'ios' || Platform.OS === 'android') && !isRunningInExpoGo();
 
 // Expo Router 58 no longer exports the private router-store module.
 export const navigationIntegration = Sentry.reactNavigationIntegration({
@@ -21,16 +23,17 @@ if (dsn) {
     enableAutoConsoleLogs: false,
     tracesSampleRate: __DEV__ ? 1 : 0.1,
     enableNativeFramesTracking: nativeBuild,
-    replaysSessionSampleRate: 0,
+    replaysSessionSampleRate: nativeBuild ? (__DEV__ ? 1 : 0.1) : 0,
     replaysOnErrorSampleRate: nativeBuild ? 1 : 0,
     integrations: [
       navigationIntegration,
       ...(nativeBuild
         ? [
             Sentry.mobileReplayIntegration({
-              maskAllText: true,
-              maskAllImages: true,
-              maskAllVectors: true,
+              maskAllText: false,
+              maskAllImages: false,
+              maskAllVectors: false,
+              networkCaptureBodies: false,
             }),
           ]
         : []),
