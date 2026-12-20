@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0a1124" />
+    <title>Privacy Policy · Open Field</title>
+    <link rel="icon" href="../assets/mark.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../legal.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#scope">Skip to policy</a>
+    <div class="sky">
+      <header class="wrap">
+        <a class="brand" href="../"
+          ><img src="../assets/mark.png" alt="" />Open Field</a
+        >
+        <a class="back" href="../"
+          ><span aria-hidden="true">←</span> Back to home</a
+        >
+      </header>
+      <div class="wrap intro">
+        <p class="eyebrow">Review draft · Not yet in effect</p>
+        <h1>Privacy <em>Policy</em></h1>
+        <p>Effective date <mark>[day, month, year]</mark></p>
+      </div>
+    </div>
+    <main class="wrap layout">
+      <nav aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <a href="#scope">Who we are</a>
+        <a href="#website">Visiting the website</a>
+        <a href="#account">Sign-in and profile</a>
+        <a href="#media">Photos and drafts</a>
+        <a href="#ai">AI and service providers</a>
+        <a href="#library">Library and file links</a>
+        <a href="#replay">Diagnostics and replay</a>
+        <a href="#retention">How long data stays</a>
+        <a href="#security">Security and transfers</a>
+        <a href="#choices">Choices and requests</a>
+        <a href="#contact">Changes and contact</a>
+      </nav>
+      <article>
+        <section id="scope">
+          <h2>Who we are</h2>
+          <p>
+            <mark>[Operator’s legal name and country]</mark> runs Open Field.
+            This policy covers our public website and the free preview of our
+            mobile AI studio. The studio is for adults aged 18 or older. We do
+            not ask for a birth date or verify age in the app. If you think a
+            child has provided personal information, please
+            <a href="#contact">contact us</a>.
+          </p>
+          <p>
+            <strong
+              >Before using the studio, know that an app session can be recorded
+              without masking visible content, even before you sign in.</strong
+            >
+            A live generation sends your input to an AI provider. Anyone with an
+            original result link can open that file.
+          </p>
+          <p>
+            We explain these practices below. The preview has no advertising,
+            marketing list or payment collection. We do not sell personal
+            information or use it to target ads in this preview.
+          </p>
+        </section>
+        <section id="website">
+          <h2>Visiting the website</h2>
+          <p>
+            You can view examples and the app walkthrough without signing in.
+            The gallery and controls run in your browser. The site code does not
+            set cookies, use advertising pixels or run analytics or session
+            replay.
+          </p>
+          <p>
+            To send pages and images to your browser, the web server receives
+            your IP address, requested address, request time and browser
+            information. Your browser may also send a referring page.
+            <mark
+              >[Hosting provider, any additional logging or cookies, purposes
+              and retention]</mark
+            >
+          </p>
+          <p>
+            Opening an external link takes you to another service. Its own
+            privacy practices apply there.
+          </p>
+        </section>
+        <section id="account">
+          <h2>Sign-in and profile</h2>
+          <p>
+            We use Clerk to sign you in through Apple or Google. Your chosen
+            provider handles your credentials in a browser sign-in session. The
+            provider and Clerk may use cookies or existing sessions there. Open
+            Field does not ask you to enter your Apple or Google password in the
+            studio.
+          </p>
+          <p>
+            Clerk manages account and session identifiers, tokens and sign-in
+            activity. It can receive technical details such as your IP address,
+            device information, app identifier and software versions to operate
+            and protect sign-in. In development, Clerk’s SDK may also report
+            sampled SDK usage and diagnostic information.
+          </p>
+          <p>
+            We use the name, profile picture and primary email address available
+            through Clerk to display your profile. Loading a picture can send a
+            request to the host of that picture. We use your first name to
+            personalize onboarding when available.
+          </p>
+          <p>
+            Convex, our backend, verifies your sign-in token and uses an account
+            identifier to associate records with you. It stores your profile
+            name, preferred format and effect category, and whether you want to
+            see sample creations. Your choices determine what appears first in
+            Create and Explore.
+          </p>
+        </section>
+        <section id="media">
+          <h2>Photos and drafts</h2>
+          <p>
+            You can choose a photo from your device, use a sample or reuse a
+            result. The picker can create a temporary file on your device. The
+            app reads the selected file to prepare it for submission. It does
+            not request your device’s location or access your camera or
+            microphone for this workflow.
+          </p>
+          <p>
+            Images can reveal people, places and other personal information.
+            Embedded details such as the capture time, camera information or GPS
+            coordinates may remain in the file. Remove sensitive details before
+            selecting an image. Only submit material you have permission to use,
+            including images of other people.
+          </p>
+          <p>
+            Searches for models and effects and edits to a draft happen in the
+            app. It also checks your device’s Reduce Motion setting to adjust
+            animation. Canceling a live generation before confirmation stops the
+            generation request. <a href="#replay">Screen replay</a> can still
+            capture visible drafts and searches.
+          </p>
+        </section>
+        <section id="ai">
+          <h2>AI and service providers</h2>
+          <p>
+            When you confirm a live generation, Open Field sends your prompt,
+            selected model, mode, settings, any preset choice and optional image
+            to Convex. Images can include material about someone other than the
+            account holder.
+          </p>
+          <p>
+            Our development worker uses Inngest locally to coordinate jobs. The
+            event contains the job ID, which we can connect to the job in
+            Convex. It does not include the prompt or file. The worker and
+            backend can record job counts, identifiers, failure types and status
+            codes to diagnose errors.
+          </p>
+          <p>
+            Convex uses the Vercel AI SDK and AI Gateway to send the prompt, any
+            preset instructions, model settings and any selected image to a
+            model provider. The job returns an image or video for storage. We
+            use the team’s Gateway account for usage and balance checks. The
+            generation request does not add your profile name or email, but your
+            input may contain identifying details.
+          </p>
+          <p>
+            The model you choose determines which providers may process the
+            request. The current selection includes xAI (Grok), ByteDance
+            (Seedance and Seedream), Recraft, Kling AI, Meta (Muse), Black
+            Forest Labs (FLUX) and Alibaba (Happy Wan). See the
+            <a href="../terms-of-service/#providers">provider links</a> for the
+            relevant model.
+          </p>
+          <p>
+            Open Field does not train its own models on your work. Vercel
+            <a
+              href="https://vercel.com/docs/ai-gateway/security-and-compliance/zdr"
+              >describes separate retention controls</a
+            >
+            for its Gateway and the providers behind it. A provider may cache,
+            review, retain or use content for improvement or training depending
+            on its terms and settings.
+            <mark
+              >[Confirm actual inference hosts, provider use, review, retention
+              and training settings for each enabled route]</mark
+            >
+          </p>
+          <p>
+            <strong>Character Swap is a demo.</strong> Convex saves your sample
+            selections, optional prompt and simulated job status. This feature
+            does not upload a personal video or send a swap request to an AI
+            model.
+          </p>
+        </section>
+        <section id="library">
+          <h2>Library and file links</h2>
+          <p>
+            Convex stores job identifiers, creation times, prompts, options,
+            progress, errors and generated files so you can check progress, view
+            results and reuse settings. Starter examples are bundled with the
+            app.
+          </p>
+          <p>
+            We restrict the library listing to the signed-in owner.
+            <strong
+              >The original file itself is accessible to anyone who has its
+              link, without signing in.</strong
+            >
+            Keep these links private. “Open original” can send the link to a
+            browser or another app. Others may keep copies. Reusing an image can
+            send that image to a provider again.
+          </p>
+        </section>
+        <section id="replay">
+          <h2>Diagnostics and replay</h2>
+          <p>
+            When configured, Sentry starts as the app loads. We use it to
+            investigate crashes, slow screens and failed requests. Reports can
+            include device model, operating system, app version, timestamps,
+            error messages and stack traces, navigation, session and trace IDs,
+            network addresses and timing, and which creation tool was used. A
+            network address may include a file link or query parameters. Sentry
+            can infer your IP address from the connection. Instrumented requests
+            may also carry trace identifiers to the receiving service.
+          </p>
+          <h3>What a recording can show</h3>
+          <p>
+            On native iOS and Android builds with replay enabled, Sentry can
+            record app screens and interactions.
+            <strong>Text, images and graphics are unmasked.</strong> This can
+            expose account details, searches, prompts you never submit, private
+            photos and results. Replay can begin before login. It does not
+            require a generation or a crash.
+          </p>
+          <p>
+            We configure full-session replay sampling at 100% in development and
+            10% in release builds. An eligible error can also send a replay from
+            an otherwise unsampled session. That error sampling rate is 100%.
+            Native replay is off in Expo Go. Performance traces are sampled
+            separately at 100% in development and 10% in release builds.
+          </p>
+          <p>
+            We disable network body capture in replay and automatic console log
+            forwarding. The app filters certain event details, but those filters
+            do not conceal visible screen content. The current preview has no
+            in-app recording switch or separate permission prompt. Logging out
+            does not turn off diagnostics.
+          </p>
+        </section>
+        <section id="retention">
+          <h2>How long data stays</h2>
+          <p>
+            Convex normally removes the temporary reference upload if queuing
+            fails or when the job finishes, fails or times out. The current
+            scheduled timeout is 12 minutes. This is a processing setting, not a
+            guaranteed deletion deadline. Cleanup does not remove a saved image
+            used as the reference, its prompt, device copies or records held
+            separately by other providers.
+          </p>
+          <p>
+            The preview does not automatically expire saved profiles, prompts,
+            demo history or completed results. Logging out or uninstalling the
+            app does not erase these server records.
+          </p>
+          <ul>
+            <li>
+              Clerk accounts, sessions and sign-in records
+              <mark>[retention periods or criteria]</mark>
+            </li>
+            <li>
+              Convex profiles, jobs, files, error records, backups and residual
+              copies <mark>[retention and deletion schedule]</mark>
+            </li>
+            <li>
+              Worker events, server logs and Gateway usage information
+              <mark>[retention periods or criteria]</mark>
+            </li>
+            <li>
+              Sentry errors, traces, logs and replays
+              <mark>[retention for each category]</mark>
+            </li>
+          </ul>
+        </section>
+        <section id="security">
+          <h2>Security and transfers</h2>
+          <p>
+            Clerk uses a native token store or the app’s Expo SecureStore cache
+            to maintain sign-in. SecureStore uses the iOS Keychain or Android
+            Keystore-backed encryption. Some iOS credentials may survive
+            reinstallation. Media caches are separate from token storage. The
+            app checks identity for saved account data and keeps the AI Gateway
+            key on the server.
+          </p>
+          <p>
+            We and the services described above may process information outside
+            your home country.
+            <mark
+              >[Confirm operator and provider locations, storage and access
+              regions, applicable transfer safeguards and how to obtain a
+              copy]</mark
+            >
+          </p>
+          <p>
+            <mark
+              >[Identify applicable jurisdictions and legal grounds for each
+              purpose, including optional diagnostics, replay and third-party AI
+              processing. Explain any legitimate interests and consent
+              withdrawal process where applicable.]</mark
+            >
+          </p>
+        </section>
+        <section id="choices">
+          <h2>Choices and requests</h2>
+          <ul>
+            <li>
+              Use Profile to change your preferences, hide examples or log out.
+              Hiding samples only changes the display.
+            </li>
+            <li>
+              Choose whether to select a photo. You can cancel the picker or the
+              live generation confirmation. Manage photo permissions in your
+              device settings where available.
+            </li>
+            <li>
+              Visit Library to review your activity and open completed
+              originals. These controls do not export your full account.
+            </li>
+          </ul>
+          <p>
+            The Delete account control is disabled. This preview does not offer
+            self-service deletion of individual jobs or accounts, a complete
+            data export or an in-app privacy request form.
+          </p>
+          <p>
+            Depending on where you live, you may have legal rights to request
+            access, correction, deletion or a portable copy, object to or
+            restrict certain processing, withdraw consent or contact a
+            regulator. These depend on the law that applies to you.
+          </p>
+          <p>
+            <mark
+              >[Verified request and deletion channel, identity checks,
+              applicable rights, deadlines, appeals and regulator contact by
+              market]</mark
+            >
+          </p>
+        </section>
+        <section id="contact">
+          <h2>Changes and contact</h2>
+          <p>
+            <mark
+              >[How and when we notify users of material changes and obtain any
+              new permission required]</mark
+            >
+          </p>
+          <address>
+            <mark>[Full legal name of the responsible operator]</mark><br />
+            <mark>[Postal address and country]</mark><br />
+            Privacy questions and requests
+            <mark>[monitored email or web address]</mark><br />
+            <mark
+              >[Privacy officer or local representative details if
+              required]</mark
+            >
+          </address>
+        </section>
+        <aside>
+          <h2>Reviewer notes</h2>
+          <p>
+            Assumptions for review include a single operator for the site and
+            studio and no extra tracking by the website host. The operator
+            confirmed an adult-only studio and no additional off-app practices
+            for this preview.
+          </p>
+          <p>
+            Resolve every bracket, check provider settings and retention, and
+            address recording, consent, link protection and deletion before
+            publication. Have a qualified attorney review the final notice and
+            product in each launch market.
+          </p>
+        </aside>
+      </article>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="../"
+        ><img src="../assets/mark.png" alt="" />Open Field</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1124" />
+    <title>Open Field — Your pocket AI studio</title>
+    <meta
+      name="description"
+      content="Explore Open Field, an AI image and video studio for iOS and Android. Start with a prompt or a photo and add cinematic effects and camera moves."
+    />
+    <link rel="icon" href="assets/mark.png" />
+    <link rel="preload" href="assets/dusk.jpg" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="handset.css" />
+    <script src="site.js" defer></script>
+    <script src="handset.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M7 4.8Q7 3 9 4l12 7q1.5 1 0 2L9 20q-2 1-2-1z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <div class="showcase" id="top">
+        <div class="scenery" aria-hidden="true"><div></div></div>
+        <section class="hero">
+          <header class="wrap">
+            <a class="brand" href="#top"
+              ><img src="assets/mark.png" alt="" />Open Field</a
+            >
+            <nav id="links" aria-label="Main">
+              <a href="#features">Features</a><a href="#gallery">Gallery</a
+              ><a href="#faq">FAQ</a>
+            </nav>
+            <button class="get" data-store="both">
+              Get the app <svg><use href="#arrow" /></svg>
+            </button>
+            <button
+              id="menu"
+              aria-expanded="false"
+              aria-controls="links"
+              aria-label="Menu"
+            >
+              <svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></svg>
+            </button>
+          </header>
+          <div class="wrap split">
+            <div class="copy">
+              <h1>Your pocket<br />AI <em>studio.</em></h1>
+              <p>
+                Turn a prompt or photo into cinematic images and videos with
+                Open Field.
+              </p>
+              <div class="stores">
+                <button data-store="iOS">
+                  <span class="apple"
+                    ><img src="assets/apple.png" alt="" /></span
+                  ><span><small>Coming soon on the</small>App Store</span>
+                </button>
+                <button data-store="Android">
+                  <svg viewBox="0 0 32 36" stroke="none">
+                    <path fill="#3bccff" d="M2 2Q1 3 1 5v26q0 2 1 3l17-16Z" />
+                    <path fill="#20db90" d="M2 2q1-2 4 0l18 10-6 6Z" />
+                    <path fill="#ff434a" d="M2 34q1 2 4 0l18-10-6-6Z" />
+                    <path
+                      fill="#ffcc35"
+                      d="m18 18 6-6 6 3.5q4 2.5 0 5L24 24Z"
+                    />
+                  </svg>
+                  <span><small>Coming soon on</small>Google Play</span>
+                </button>
+              </div>
+              <button class="preview" data-tour="0">
+                <span
+                  ><svg><use href="#play" /></svg></span
+                >Preview the app
+              </button>
+            </div>
+            <div class="track">
+              <div class="pin">
+                <div class="handset">
+                  <div
+                    class="device"
+                    aria-label="Interactive Open Field preview"
+                    role="group"
+                  >
+                    <div class="phone">
+                      <div class="status" aria-hidden="true">
+                        9:41<i></i>
+                        <svg viewBox="0 0 67 14" stroke="none" fill="white">
+                          <path
+                            d="M1 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10z"
+                          />
+                          <path
+                            fill="none"
+                            stroke="white"
+                            stroke-width="2"
+                            d="M22 5q7-6 14 0m-12 3q5-5 10 0m-7 2q2-2 4 0"
+                          />
+                          <circle cx="29" cy="11.5" r="1" />
+                          <rect
+                            x="42"
+                            y="2"
+                            width="21"
+                            height="10"
+                            rx="3"
+                            stroke="white"
+                            stroke-width=".8"
+                            fill="none"
+                          />
+                          <rect
+                            x="43.5"
+                            y="3.5"
+                            width="18"
+                            height="7"
+                            rx="1.6"
+                          />
+                          <path d="M64 5v4q4-2 0-4" />
+                        </svg>
+                      </div>
+                      <div class="app-head">
+                        <img class="mark" src="assets/mark.png" alt="" />Open
+                        Field<img
+                          class="avatar"
+                          src="assets/studio.jpg"
+                          alt=""
+                        />
+                      </div>
+                      <button class="featured" data-art="0">
+                        <img
+                          src="assets/orbit.jpg"
+                          alt="An astronaut looking out over mountains at sunset"
+                        />
+                        <span class="tag"
+                          ><svg><use href="#star" /></svg>Featured</span
+                        >
+                        <strong>Orbital Drift</strong>
+                        <span class="try"
+                          >Try effect <svg><use href="#arrow" /></svg
+                        ></span>
+                        <span class="dots" aria-hidden="true"></span>
+                      </button>
+                      <a class="row-title" href="#gallery"
+                        >Viral effects <span>See all 〉</span></a
+                      >
+                      <div class="thumbs">
+                        <button data-art="1">
+                          <img src="assets/prism.jpg" alt="" /><span
+                            >Prism shift</span
+                          >
+                        </button>
+                        <button data-art="2">
+                          <img src="assets/lake.jpg" alt="" /><span
+                            >Pullback</span
+                          >
+                        </button>
+                        <button data-art="3">
+                          <img src="assets/flash.jpg" alt="" /><span
+                            >Flash frame</span
+                          >
+                        </button>
+                      </div>
+                      <div class="tabs">
+                        <a href="#gallery"
+                          ><img src="assets/explore.png" alt="" />Explore</a
+                        >
+                        <button data-tour="1">
+                          <img src="assets/plus.png" alt="" />Create
+                        </button>
+                        <button data-tour="2">
+                          <img src="assets/library.png" alt="" />Library
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    class="second-screen"
+                    data-tour="1"
+                    aria-label="Preview Create"
+                  >
+                    <img src="assets/create-page.jpg" alt="" />
+                  </button>
+                  <div class="casing" aria-hidden="true"></div>
+                  <div class="backplate" aria-hidden="true">
+                    <div class="cameras"><i></i><i></i><i></i></div>
+                    <img class="mark" src="assets/mark.png" alt="" />
+                    <span>Open Field</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="#features" class="down" aria-label="Scroll to features"
+            ><svg><use href="#arrow" /></svg
+          ></a>
+        </section>
+        <section id="features" class="wrap block">
+          <h2>Inside Open Field</h2>
+          <div class="features">
+            <article>
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="18" rx="4" />
+                <circle cx="8" cy="9" r="2" />
+                <path d="m4 20 10-10 8 8" />
+              </svg>
+              <h3>AI images</h3>
+              <p>
+                Describe a scene or add a reference photo. Choose a model and
+                frame the result for a post or story.
+              </p>
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24">
+                <rect x="1" y="5" width="15" height="14" rx="3" />
+                <path d="m16 10 7-4v12l-7-4" />
+              </svg>
+              <h3>AI video</h3>
+              <p>
+                Start with text or a still image. Describe the movement, set the
+                duration and follow the job in your library.
+              </p>
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M10 3Q11 12 20 13 11 14 10 23 9 14 1 13 9 12 10 3ZM19 1v7m-3.5-3.5h7"
+                />
+              </svg>
+              <h3>Cinematic effects</h3>
+              <p>
+                Pick a visual effect or camera move, add your photo and
+                fine-tune the shot with a prompt.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section id="gallery" class="wrap block">
+        <h2>Gallery</h2>
+        <p>Select a sample to explore a suggested prompt.</p>
+        <div class="gallery"></div>
+      </section>
+      <section id="faq" class="wrap block">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>Where can I get Open Field?</summary>
+            <p>
+              Open Field is in development for iOS and Android. Public downloads
+              aren’t available yet. You can
+              <button class="link" data-tour="0">preview the app</button> here.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>
+              The previews on this page are open to everyone. In the app, sign
+              in with Apple or Google to create and access your library.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use my own photos?</summary>
+            <p>
+              Yes. Choose a photo as a reference for an image, a starting frame
+              for a video or the subject of an effect.
+            </p>
+          </details>
+          <details>
+            <summary>Where do my creations go?</summary>
+            <p>
+              Open Library in the app to check pending jobs and revisit finished
+              images and videos.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><img src="assets/mark.png" alt="" />Open Field</a
+      >
+      <nav aria-label="Legal">
+        <a href="privacy-policy/">Privacy Policy</a
+        ><a href="terms-of-service/">Terms of Service</a>
+      </nav>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <img id="visual" alt="" />
+      <div class="caption" aria-live="polite">
+        <small id="category"></small>
+        <h3 id="title"></h3>
+        <p id="description"></p>
+        <div id="steps">
+          <button aria-label="Previous">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <span></span>
+          <button aria-label="Next">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <button id="tour" class="get">
+          Preview the app <svg><use href="#arrow" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

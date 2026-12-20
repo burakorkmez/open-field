@@ -1,0 +1,354 @@
+/* Without motion the original preview stays in its grid cell. */
+.scenery,
+.casing,
+.backplate,
+.second-screen {
+  display: none;
+}
+.showcase {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.spinning .hero {
+  background: none;
+}
+.spinning .scenery {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: var(--view);
+  margin-bottom: calc(-1 * var(--view));
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scenery > div {
+  height: 100%;
+  transform-origin: 55% 63%;
+}
+.spinning .track {
+  pointer-events: none;
+}
+.spinning .pin {
+  position: sticky;
+  top: var(--rest);
+  pointer-events: auto;
+}
+.spinning .pin::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: -10%;
+  left: -12%;
+  width: 124%;
+  height: 15%;
+  background: radial-gradient(ellipse, #0009, transparent 70%);
+  transform: scaleX(var(--shadow, 1));
+}
+@media (min-width: 761px) {
+  .spinning .hero {
+    position: static;
+  }
+  .spinning .track {
+    position: absolute;
+    inset: 0 0 var(--rest);
+    width: min(84%, 1200px);
+    margin: auto;
+    z-index: 1;
+  }
+  .spinning .pin {
+    left: 0;
+    margin-left: calc(77.5% - 5em);
+  }
+  .spinning .down {
+    bottom: auto;
+    top: calc(var(--view) - 66px);
+  }
+  .spinning #features {
+    min-height: var(--view);
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .spinning #features h2 {
+    font-size: clamp(36px, 4vw, 60px);
+  }
+  .spinning .features {
+    width: 51%;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 32px;
+  }
+  .spinning .features article {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 22px 48px;
+    position: relative;
+  }
+  .spinning .features svg {
+    position: absolute;
+    left: 0;
+    width: 28px;
+    height: 28px;
+  }
+  .spinning .features h3 {
+    margin: 0 0 7px;
+  }
+  .spinning .features p {
+    color: #d1d4dd;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .spinning .track {
+    width: 89%;
+  }
+  .spinning .pin {
+    margin-left: calc(78% - 5em);
+  }
+  .spinning #features {
+    padding-block: 48px;
+  }
+}
+@media (max-width: 760px) {
+  .spinning .track {
+    padding-bottom: 0;
+    height: calc(var(--travel) + var(--height));
+  }
+  .spinning .scenery {
+    top: calc(100svh - var(--view));
+  }
+  .spinning #features {
+    scroll-margin-top: 12svh;
+  }
+}
+.spinning .handset,
+.spinning .casing {
+  transform-style: preserve-3d;
+}
+.spinning .handset {
+  --half: 0.52em;
+  position: relative;
+  --pose: perspective(49em);
+  /* Same inset and aspect ratio as the flat preview. */
+  height: calc(0.21em + 9.79em / 0.48);
+}
+.spinning .device,
+.spinning .second-screen,
+.spinning .backplate {
+  backface-visibility: hidden;
+  /* Keep every plane anchored at the same point for WebKit projection. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) var(--pose) translateZ(var(--half));
+  box-shadow:
+    0 0 0 0.025em #29262b,
+    inset 0 0 0.07em #fff9;
+}
+.spinning .device::before,
+.spinning .device::after {
+  display: none;
+}
+.spinning .second-screen,
+.spinning .backplate {
+  display: block;
+  border-radius: 1.57em;
+}
+.spinning .second-screen {
+  visibility: hidden;
+  background: #030405;
+  border: 0.1em solid #9d9797;
+  padding: 0.21em;
+  overflow: hidden;
+  transition: none;
+}
+.second-screen img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 1.27em;
+  object-fit: cover;
+  object-position: top;
+}
+.spinning .show-create .second-screen {
+  visibility: visible;
+}
+.spinning .show-create .device {
+  visibility: hidden;
+}
+.spinning .device::after,
+.spinning .second-screen::after {
+  content: '';
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  width: auto;
+  height: auto;
+  background: linear-gradient(
+      112deg,
+      transparent 29%,
+      #ffffff23 48%,
+      transparent 68%
+    )
+    var(--shine) center / 300% 100%;
+  box-shadow: none;
+}
+.spinning .backplate {
+  pointer-events: none;
+  transform: translate(-50%, -50%) var(--pose) rotateY(180deg)
+    translateZ(var(--half));
+  background:
+    linear-gradient(120deg, transparent 30%, #f9d4b443 50%, transparent 72%)
+      var(--shine) 50% / 250% 100%,
+    linear-gradient(145deg, #827e8a, #444854 26%, #272b35 58%, #121419);
+  border: 0.085em solid #96939a;
+  box-shadow:
+    inset 0.02em 0.03em 0.08em #fffc,
+    inset -0.04em -0.04em 0.1em #0008;
+}
+.backplate .mark {
+  position: absolute;
+  width: 1.82em;
+  left: calc(50% - 0.91em);
+  top: 46%;
+  opacity: 0.93;
+}
+.backplate span {
+  position: absolute;
+  bottom: 8%;
+  text-align: center;
+  width: 100%;
+  font-size: 0.55em;
+  letter-spacing: -0.04em;
+  color: #d6d6dc;
+}
+.cameras {
+  position: absolute;
+  top: 4%;
+  left: 7%;
+  width: 48%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(
+      circle at 73% 16%,
+      #fffcd7 2%,
+      #e3c6a2 6%,
+      #26252a 7%,
+      transparent 8%
+    ),
+    radial-gradient(circle at 73% 84%, #11121a 7%, #33333d 8%, transparent 9%),
+    linear-gradient(140deg, #575a68, #373a46);
+  border-radius: 28%;
+  box-shadow:
+    0 0.09em 0.2em #0008,
+    inset 0.025em 0.04em 0.09em #fff9;
+  transform: translateZ(0.1em);
+}
+.cameras i {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0.11em;
+  background: linear-gradient(145deg, #eee, #282933 38%, #17181c 56%, #babac4);
+  box-shadow: 0 0.065em 0.1em #000b;
+}
+.cameras i:nth-child(2) {
+  top: 52%;
+}
+.cameras i:nth-child(3) {
+  top: 29%;
+  left: 52%;
+}
+.cameras i:after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 43% 38%, #cedbf6, transparent 8%),
+    radial-gradient(circle at 58% 63%, #635399, transparent 13%),
+    radial-gradient(
+      circle,
+      #080913 13%,
+      #25324b 22%,
+      #05070b 33%,
+      #141720 50%,
+      #030307 58%
+    );
+}
+.spinning .casing {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.casing i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 0;
+  width: calc(var(--half) * 2 + 0.5px);
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, #0006, transparent 14%, #fff3 84%, #1116),
+    var(--titanium);
+}
+.casing .edge {
+  background:
+    linear-gradient(90deg, #0007, transparent 9%, #fff2 87%, #1117),
+    linear-gradient(
+      180deg,
+      #e8e4df,
+      var(--titanium) 7%,
+      #666674 31%,
+      #c6c1bd 77%,
+      #64606a
+    );
+}
+.edge:before,
+.edge:after {
+  content: '';
+  position: absolute;
+  left: 23%;
+  width: 54%;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #4c4849, #d0ced0);
+  box-shadow: 0 0 0.06em #000;
+}
+.power:before {
+  top: 25%;
+  height: 15%;
+}
+.volume:before {
+  top: 58%;
+  height: 10%;
+}
+.volume:after {
+  top: 72%;
+  height: 10%;
+}
+.port:after {
+  content: '';
+  position: absolute;
+  top: 38%;
+  height: 24%;
+  left: 29%;
+  width: 42%;
+  border-radius: 0.2em;
+  background: #141416;
+  box-shadow: inset 1px 0 2px #000;
+}
+.spinning .handset:not(.rear) .backplate,
+.spinning .handset.rear .device,
+.spinning .handset.rear .second-screen {
+  visibility: hidden;
+}
